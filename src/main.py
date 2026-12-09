@@ -2,6 +2,14 @@ from pathlib import Path
 import csv
 import json
 
+from analytics import (
+    align_series,
+    calculate_base_100,
+    calculate_period_return,
+    calculate_relative_performance,
+    normalize_prices,
+)
+
 DATA_DIR = Path("data/sample")
 
 # These starter values mirror config/settings.yml.
@@ -48,11 +56,22 @@ def main():
     instrument = instruments["instrument"]
     benchmark = instruments["benchmark"]
 
-    instrument_prices = filter_prices(prices, instrument["ticker"])
-    benchmark_prices = filter_prices(prices, benchmark["ticker"])
+    instrument_prices = normalize_prices(filter_prices(prices, instrument["ticker"]))
+    benchmark_prices = normalize_prices(filter_prices(prices, benchmark["ticker"]))
+    aligned_instrument, aligned_benchmark = align_series(
+        instrument_prices, benchmark_prices
+    )
 
-    instrument_latest = instrument_prices[-1]
-    benchmark_latest = benchmark_prices[-1]
+    instrument_return = calculate_period_return(aligned_instrument)
+    benchmark_return = calculate_period_return(aligned_benchmark)
+    relative_performance = calculate_relative_performance(
+        instrument_return, benchmark_return
+    )
+    instrument_base_100 = calculate_base_100(aligned_instrument)
+    benchmark_base_100 = calculate_base_100(aligned_benchmark)
+
+    instrument_latest = aligned_instrument[-1]
+    benchmark_latest = aligned_benchmark[-1]
 
     print("=== MarketPulse ===")
     print()
@@ -73,7 +92,21 @@ def main():
     print()
     print_price_summary("Instrument", instrument_prices, instrument["currency"])
     print()
-    print_price_summary("Benchmark", benchmark_prices)
+    print_price_summary("Benchmark", aligned_benchmark)
+    print()
+    print("Comparison")
+    print(f"Common observations: {len(aligned_instrument)}")
+    print(f"{instrument['ticker']} return: {instrument_return:+.2f}%")
+    print(f"{benchmark['ticker']} return: {benchmark_return:+.2f}%")
+    print(f"Relative performance: {relative_performance:+.2f} pp")
+    print(
+        f"Base 100 ({instrument['ticker']}): "
+        f"{instrument_base_100[0]['base_100']:.2f} -> {instrument_base_100[-1]['base_100']:.2f}"
+    )
+    print(
+        f"Base 100 ({benchmark['ticker']}): "
+        f"{benchmark_base_100[0]['base_100']:.2f} -> {benchmark_base_100[-1]['base_100']:.2f}"
+    )
 
 
 if __name__ == "__main__":
