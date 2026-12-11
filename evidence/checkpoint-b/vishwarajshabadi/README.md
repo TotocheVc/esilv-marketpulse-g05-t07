@@ -10,8 +10,8 @@
 - Branch: `8-td07-normaliser-et-comparer-aapl-à-sp500`, `feature/yahoo-provider`
 - Main commits:
   - a5a9297
-  - 6947af7
-- Pull Request: #9, #<TD08_PR_NUMBER>
+  - c5a9467
+- Pull Request: #9, #11
 - Reviewed Pull Request: #<TEAMMATE_PR_NUMBER>
 
 ## Work completed
