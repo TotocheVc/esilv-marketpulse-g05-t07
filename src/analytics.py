@@ -1,5 +1,3 @@
-import os
-
 def normalize_price_row(row):
     """Convert numeric fields of a canonical price row from strings to numbers."""
     return {
