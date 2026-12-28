@@ -1,19 +1,24 @@
 # MarketPulse Team
 
+Copy this file to `TEAM.md` in your team repository and complete it before starting collaborative work.
+
 ## Course
 
 - Module: MESIFI472326 - Python, Git, Linux
 - TD Group: G05
-- MarketPulse Team: T07
+- MarketPulse Team: T007
 
 ## Members
 
 | Full name | GitHub username |
 |---|---|
-| Victor Chauveau | @TotocheVc |
-| Dan Cohen-Scali | @rayzzen07 |
-| Vishwaraj Shabadi | @vishwarajshabadi |
-| Thomas Fornelli | @kratetom-coder |
+| Student 1 | @https://github.com/TotocheVc |
+| Student 2 | @https://github.com/rayzzen07 |
+| Student 3 | @https://github.com/vishwarajshabadi |
+| Student 4 | @https://github.com/kratetom-coder |
+
+
+Add a fourth row only if your team has four members.
 
 ## Repository
 
