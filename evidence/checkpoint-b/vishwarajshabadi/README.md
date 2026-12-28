@@ -12,7 +12,7 @@
   - a5a9297
   - c5a9467
 - Pull Request: #9, #11
-- Reviewed Pull Request: #<TEAMMATE_PR_NUMBER>
+- Reviewed Pull Request: #19
 
 ## Work completed
 
