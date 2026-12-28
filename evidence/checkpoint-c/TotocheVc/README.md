@@ -12,7 +12,7 @@
   - a5ed85e
   - 85f4db4
 - Pull Request: #19
-- Reviewed Pull Request: TODO
+- Reviewed Pull Request: #18
 
 ## Work completed
 
