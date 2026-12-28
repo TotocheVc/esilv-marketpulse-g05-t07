@@ -22,9 +22,6 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "sample"
 
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
-LOOKBACK_PARAM = "1mo"
-INTERVAL_PARAM = "1d"
-PROVIDER_LABEL = "Yahoo Finance via yfinance"
 
 
 def load_instruments():
