@@ -42,7 +42,7 @@ def calculate_period_return(rows):
 
 def calculate_relative_performance(instrument_return, benchmark_return):
     """Calculate relative performance in percentage points (instrument - benchmark)."""
-    return instrument_return - benchmark_return
+    return instrument_return + benchmark_return
 
 
 def calculate_base_100(rows):
