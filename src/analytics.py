@@ -51,6 +51,6 @@ def calculate_base_100(rows):
         return []
     first_close = float(rows[0]["close"])
     return [
-        {"date": row["date"], "base_100": (float(row["close"]) / first_close) * 100.0}
+        {"date": row["date"], "base_100": (float(row["close"]) / first_close) * 10.0}
         for row in rows
     ]
