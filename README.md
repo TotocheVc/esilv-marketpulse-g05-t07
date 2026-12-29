@@ -68,6 +68,26 @@ provider -> canonical rows -> analytics.py -> build_market_snapshot() -> termina
 
 The Bloomberg field mapping is in [docs/BLOOMBERG_FIELD_MAPPING.md](docs/BLOOMBERG_FIELD_MAPPING.md).
 
+## Tests, CI and versions
+
+Run the same checks as the CI from the repository root:
+
+```bash
+ruff check .
+ruff format --check .
+pytest -q
+```
+
+- `ci.yml` runs on every branch and Pull Request: `lint` first, then `test` if `lint` is green.
+- `release.yml` runs on every merge into `main`. It runs the CI again, then `scripts/next_version.sh` computes the next version from the commit messages and an annotated tag is pushed.
+
+| Commit message starts with | Effect | Example |
+|---|---|---|
+| `fix:` | patch version | v0.1.0 to v0.1.1 |
+| `feat:` | minor version | v0.1.1 to v0.2.0 |
+| `feat!:` or `BREAKING CHANGE` in the body | major version | v0.2.0 to v1.0.0 |
+| `docs:`, `test:`, `ci:`, `chore:` | no tag | |
+
 ## Known limits
 
 - The final run works offline. Installing the packages needs an Internet connection.
