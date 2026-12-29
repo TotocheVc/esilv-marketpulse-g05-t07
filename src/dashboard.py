@@ -1,5 +1,5 @@
-from dash import Dash, Input, Output, dcc, html
 import plotly.graph_objects as go
+from dash import Dash, Input, Output, dcc, html
 
 try:
     from src.main import build_market_snapshot
@@ -324,7 +324,7 @@ def create_app():
         prevent_initial_call=True,
     )
     def toggle_theme(n_clicks):
-        is_dark = (n_clicks % 2 == 1)
+        is_dark = n_clicks % 2 == 1
         t = THEMES["dark" if is_dark else "light"]
         page_style = {
             "fontFamily": "Segoe UI, Inter, sans-serif",

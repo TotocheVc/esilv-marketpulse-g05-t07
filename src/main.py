@@ -1,5 +1,5 @@
-from pathlib import Path
 import json
+from pathlib import Path
 
 try:
     from src.analytics import (
@@ -38,15 +38,11 @@ def build_market_snapshot(provider_mode="APPROVED_SAMPLE"):
     instrument_prices = fetch_bloomberg_prices(instrument["ticker"], mode=provider_mode)
     benchmark_prices = fetch_bloomberg_prices(benchmark["ticker"], mode=provider_mode)
 
-    aligned_instrument, aligned_benchmark = align_series(
-        instrument_prices, benchmark_prices
-    )
+    aligned_instrument, aligned_benchmark = align_series(instrument_prices, benchmark_prices)
 
     instrument_return = calculate_period_return(aligned_instrument)
     benchmark_return = calculate_period_return(aligned_benchmark)
-    relative_performance = calculate_relative_performance(
-        instrument_return, benchmark_return
-    )
+    relative_performance = calculate_relative_performance(instrument_return, benchmark_return)
     instrument_base_100 = calculate_base_100(aligned_instrument)
     benchmark_base_100 = calculate_base_100(aligned_benchmark)
 
@@ -101,9 +97,7 @@ def print_market_snapshot(snapshot):
     print(f"Common observations : {len(snapshot['instrument_base_100'])}")
     print(f"{inst['ticker']} return : {snapshot['instrument_return']:+.2f}%")
     print(f"{bm['ticker']} return : {snapshot['benchmark_return']:+.2f}%")
-    print(
-        f"Relative performance : {snapshot['relative_performance']:+.2f} percentage points"
-    )
+    print(f"Relative performance : {snapshot['relative_performance']:+.2f} percentage points")
     print(
         f"Base 100 ({inst['ticker']}): "
         f"{snapshot['instrument_base_100'][0]['base_100']:.2f} -> "
