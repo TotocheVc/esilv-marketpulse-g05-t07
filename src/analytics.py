@@ -31,11 +31,19 @@ def align_series(instrument_rows, benchmark_rows):
     return aligned_instrument, aligned_benchmark
 
 
+def get_first_close(rows):
+    """Return the first close, which must be positive because we divide by it."""
+    first_close = float(rows[0]["close"])
+    if first_close <= 0:
+        raise ValueError(f"First close must be positive, got {first_close}")
+    return first_close
+
+
 def calculate_period_return(rows):
     """Calculate total percentage return between the first and last close."""
     if len(rows) < 2:
         return 0.0
-    first_close = float(rows[0]["close"])
+    first_close = get_first_close(rows)
     last_close = float(rows[-1]["close"])
     return (last_close / first_close - 1.0) * 100.0
 
@@ -49,7 +57,7 @@ def calculate_base_100(rows):
     """Rebase a price series to 100 at its first observation."""
     if not rows:
         return []
-    first_close = float(rows[0]["close"])
+    first_close = get_first_close(rows)
     return [
         {"date": row["date"], "base_100": (float(row["close"]) / first_close) * 100.0}
         for row in rows

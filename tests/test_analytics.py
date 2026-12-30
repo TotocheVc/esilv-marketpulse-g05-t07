@@ -37,6 +37,14 @@ def test_period_return_is_zero_with_a_single_price():
     assert calculate_period_return(make_rows({"2026-09-01": 250.0})) == 0.0
 
 
+@pytest.mark.parametrize("calculate", [calculate_period_return, calculate_base_100])
+def test_zero_first_close_raises_a_clear_error(calculate):
+    rows = make_rows({"2026-09-01": 0.0, "2026-09-02": 110.0})
+
+    with pytest.raises(ValueError, match="First close must be positive"):
+        calculate(rows)
+
+
 @pytest.mark.parametrize(
     ("last_close", "expected"),
     [(110.0, 110.0), (80.0, 80.0), (100.0, 100.0)],
