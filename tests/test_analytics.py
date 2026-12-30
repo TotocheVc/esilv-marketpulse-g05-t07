@@ -3,6 +3,7 @@ import pytest
 from analytics import (
     align_series,
     calculate_base_100,
+    calculate_daily_returns,
     calculate_period_return,
     calculate_relative_performance,
 )
@@ -64,3 +65,16 @@ def test_base_100_is_empty_without_prices():
 
 def test_relative_performance_is_instrument_minus_benchmark():
     assert calculate_relative_performance(6.48, 2.15) == pytest.approx(4.33)
+
+
+def test_daily_returns_compare_each_day_with_the_previous_one():
+    rows = make_rows({"2026-09-01": 100.0, "2026-09-02": 110.0, "2026-09-03": 99.0})
+
+    returns = calculate_daily_returns(rows)
+
+    assert [row["date"] for row in returns] == ["2026-09-02", "2026-09-03"]
+    assert [row["daily_return"] for row in returns] == pytest.approx([10.0, -10.0])
+
+
+def test_daily_returns_are_empty_with_a_single_price():
+    assert calculate_daily_returns(make_rows({"2026-09-01": 100.0})) == []

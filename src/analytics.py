@@ -62,3 +62,14 @@ def calculate_base_100(rows):
         {"date": row["date"], "base_100": (float(row["close"]) / first_close) * 100.0}
         for row in rows
     ]
+
+
+def calculate_daily_returns(rows):
+    """Calculate the percentage change of the close from one row to the next."""
+    return [
+        {
+            "date": current["date"],
+            "daily_return": (float(current["close"]) / float(previous["close"]) - 1.0) * 100.0,
+        }
+        for previous, current in zip(rows, rows[1:], strict=False)
+    ]
